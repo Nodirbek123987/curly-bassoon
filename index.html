@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>foydalonovchi qoshish</h1>
+    <form id="userForm">
+        <input type="text" id="name" placeholder="Name" required>
+        <button type="submit">tastiqlash</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('userForm');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+
+            try {
+                const response = await fetch('http://localhost:3000/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name })
+                });
+
+                const data = await response.json();   
+                form.elements['name'].value = '';     
+                alert(data.message);                  
+            } catch (error) {
+                console.error('Xato:', error.message);
+            }
+        });
+    </script>
+</body>
+</html>
